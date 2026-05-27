@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>廖志昀 - 個人履歷</title>
+    <style>
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            line-height: 1.6; 
+            color: #333; 
+            max-width: 800px; 
+            margin: 0 auto; 
+            padding: 20px; 
+            background-color: #f9f9f9; 
+        }
+        .container { 
+            background-color: #fff; 
+            padding: 40px; 
+            border-radius: 8px; 
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1); 
+        }
+        h1 { 
+            color: #2c3e50; 
+            border-bottom: 2px solid #3498db; 
+            padding-bottom: 10px; 
+        }
+        h2 { 
+            color: #2980b9; 
+            margin-top: 30px; 
+        }
+        .contact-info { 
+            margin-bottom: 20px; 
+            color: #7f8c8d; 
+        }
+        .section { 
+            margin-bottom: 30px; 
+        }
+        ul { 
+            padding-left: 20px; 
+        }
+        li { 
+            margin-bottom: 10px; 
+        }
+        .project-title { 
+            font-weight: bold; 
+            color: #34495e; 
+        }
+        .project-desc {
+            color: #555;
+            font-size: 0.95em;
+            margin-top: 4px;
+        }
+        .badge {
+            display: inline-block;
+            background-color: #ecf0f1;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.85em;
+            color: #2c3e50;
+            margin-right: 5px;
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="app">
+        </div>
+
+    <script>
+        // 虛擬履歷資料 (基於提供的資訊傳播學系範例)
+        const resumeData = {
+            name: "廖志昀",
+            education: "國立海洋大學 資訊傳播學系",
+            location: "台北市",
+            contact: "Email: yjlin.student@gmail.com | GitHub: https://github.com/yjlin-demo",
+            about: "我是廖志昀，目前就讀於國立海洋大學資訊傳播學系，對生成式AI、內容設計與資料分析有高度興趣。平時喜歡研究 AI工具如何協助學習與創作，也會參與校內簡報競賽與社群經營專案，希望未來能朝AI應用企劃、數位產品或資料分析方向發展。",
+            skills: [
+                "AI 工具：ChatGPT、Gemini、Canya AI、Notion AI",
+                "設計與內容：Canva、Figma、PowerPoint、社群貼文設計",
+                "基礎技術：HTML/CSS、GitHub Pages、Google Sheets"
+            ],
+            projects: [
+                {
+                    title: "1. AI 履歷網站製作 (個人專案)",
+                    description: "使用 ChatGPT 協助整理履歷內容，並修改 HTML 模板完成個人網站。成功建立可公開分享的個人履歷網站。",
+                    tools: ["ChatGPT", "HTML", "GitHub Pages"]
+                },
+                {
+                    title: "2. 校園活動宣傳企劃 (行銷課程小組專案)",
+                    description: "負責社群貼文設計與活動宣傳，協助提升活動曝光與參與率。活動報名人數提升約40%。",
+                    tools: ["Canva", "Instagram", "Google Forms"]
+                },
+                {
+                    title: "3. AI 學習助手研究 (課堂研究專題)",
+                    description: "研究生成式AI對學生學習效率的影響，並分析學生對AI工具的使用行為。完成課堂研究報告與成果發表。",
+                    tools: ["Gemini", "Excel", "問卷分析"]
+                }
+            ],
+            experience: [
+                "2025 | 校內簡報競賽佳作",
+                "2025 | AI與數位工具工作坊學員",
+                "2024 | 系學會美宣組"
+            ],
+            interests: [
+                "AI應用",
+                "UI/UX",
+                "音樂",
+                "咖啡廳探店",
+                "數位內容創作"
+            ]
+        };
+
+        // 將 resumeData 渲染到 HTML 畫面中
+        const app = document.getElementById('app');
+        
+        const html = `
+            <h1>${resumeData.name}</h1>
+            <div class="contact-info">
+                <strong>${resumeData.education}</strong><br>
+                📍 ${resumeData.location}<br>
+                🔗 ${resumeData.contact}
+            </div>
+            
+            <div class="section">
+                <h2>About Me</h2>
+                <p>${resumeData.about}</p>
+            </div>
+
+            <div class="section">
+                <h2>Skills</h2>
+                <ul>
+                    ${resumeData.skills.map(skill => `<li>${skill}</li>`).join('')}
+                </ul>
+            </div>
+
+            <div class="section">
+                <h2>Projects</h2>
+                <ul>
+                    ${resumeData.projects.map(project => `
+                        <li>
+                            <div class="project-title">${project.title}</div>
+                            <div class="project-desc">${project.description}</div>
+                            <div style="margin-top: 8px;">
+                                ${project.tools.map(tool => `<span class="badge">${tool}</span>`).join('')}
+                            </div>
+                        </li>
+                    `).join('')}
+                </ul>
+            </div>
+
+            <div class="section">
+                <h2>Experience</h2>
+                <ul>
+                    ${resumeData.experience.map(exp => `<li>${exp}</li>`).join('')}
+                </ul>
+            </div>
+
+            <div class="section">
+                <h2>Interests</h2>
+                <ul>
+                    ${resumeData.interests.map(interest => `<li>${interest}</li>`).join('')}
+                </ul>
+            </div>
+        `;
+        
+        app.innerHTML = html;
+    </script>
+</body>
+</html>
